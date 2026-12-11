@@ -82,10 +82,11 @@ bash hookcheck.sh render hookcheck/video                            # 打 LINT_O
 
 `examples/` 里是我们自己做的一条演示片（没有人，不是真实账号）跑的两份结果：
 
-- `demo_normal/`：字幕在画面中间。
-- `demo_bottom/`：同一条片，字幕放在下面，会被平台界面盖住。
+- `demo_normal.mp4` 对应 `demo_normal/`：字幕在画面中间。第一句字幕我们做宽了，两边出了画，读出来是「ly laptop took 9 minutes to boo」。AI 从测量数和拼图里发现了。
+- `demo_bottom.mp4` 对应 `demo_bottom/`：同一条片，字幕放在下面，会被平台界面盖住。
+- `script.txt` 对应 `script/script_check.md`：还没拍，只查脚本。
 
-每个目录里有报告图、`report.md`、`judge.md`、拼图，还有新开的 AI 会话写的 `judgment.json`。
+每个视频目录里有报告图、`report.md`、`judge.md`、拼图，还有新开的 AI 会话写的 `judgment.json`。
 
 ## 不做什么
 

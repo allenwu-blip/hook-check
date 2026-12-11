@@ -89,10 +89,11 @@ Your accounts go in `accounts.json` (see `accounts.example.json`).
 
 `examples/` has two runs on a synthetic demo clip we made (no people, no real account):
 
-- `demo_normal/`: captions in the middle of the frame.
-- `demo_bottom/`: the same clip with captions near the bottom, where the platform UI covers them.
+- `demo_normal.mp4` → `demo_normal/`: captions in the middle of the frame. We made the first caption too wide by mistake; it runs off both edges and reads "ly laptop took 9 minutes to boo". The agent caught it from the measurements and the contact sheet.
+- `demo_bottom.mp4` → `demo_bottom/`: the same clip with captions near the bottom, where the platform UI covers them.
+- `script.txt` → `script/script_check.md`: a script checked before filming.
 
-Each folder has the report images, `report.md`, `judge.md`, the contact sheet and the `judgment.json` a fresh agent session wrote.
+Each video folder has the report images, `report.md`, `judge.md`, the contact sheet and the `judgment.json` a fresh agent session wrote.
 
 ## Limits
 

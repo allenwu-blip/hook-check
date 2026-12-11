@@ -1,0 +1,8 @@
+# TikTok, 30 s, talking over screen recording
+0s shot: me at my desk, waving
+0s say: Hey guys, welcome back to my channel
+1-3s caption: Today I want to talk about something
+3-5s say: So first, let's talk about why laptops get slow over time
+5-7s shot: screen recording of Task Manager, startup tab
+7s caption: 14 apps start with Windows
+9s say: Turn these off and your boot time drops from 9 minutes to under a minute

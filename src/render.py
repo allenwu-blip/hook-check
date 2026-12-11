@@ -12,6 +12,7 @@ import fonts as _fonts
 
 INK, SUB, MUTE, LINE, PAPER, CARD = (22, 22, 26), (70, 72, 80), (130, 132, 140), (222, 219, 210), (247, 245, 239), (255, 255, 255)
 COL = {'high': (214, 69, 65), 'medium': (226, 152, 46), 'low': (52, 160, 108)}
+TCOL = {'high': (176, 42, 38), 'medium': (166, 98, 8), 'low': (28, 122, 78)}  # text on white, WCAG 4.5:1 or more
 TAGC = {'cut': (214, 69, 65), 'big': (52, 160, 108), 'small': (226, 182, 70), 'still': (190, 190, 196)}
 LVL = {'zh': {'high': '高', 'medium': '中', 'low': '低'}, 'en': {'high': 'High', 'medium': 'Med', 'low': 'Low'}}
 VERD = {'zh': {'recut': '重剪开头', 'fix': '先改再发', 'post': '可以发'}, 'en': {'recut': 'Re-cut', 'fix': 'Fix first', 'post': 'Ready'}}
@@ -314,7 +315,7 @@ def render(run_dir, lang, judgment, draft):
             if c < window:
                 d.line([(lane_x(c), yy + 44), (lane_x(c), yy + 54)], fill=INK, width=2)
     else:
-        d.text((lane_l, yy + 12), '没有音轨' if zh else 'no audio track', font=fn('m', 18), fill=COL['high'])
+        d.text((lane_l, yy + 12), '没有音轨' if zh else 'no audio track', font=fn('m', 18), fill=TCOL['high'])
     yy += 68
     d.text((M + 24, yy + 8), T['l_text'][lang], font=fn('m', 19), fill=SUB)
     for s in r['spans']:
@@ -399,11 +400,11 @@ def render(run_dir, lang, judgment, draft):
         card(d, [M, y, M + IW, y + h], r=12)
         d.rounded_rectangle([M, y, M + 7, y + h], radius=3, fill=COL[lv])
         pill(d, (cx[0] + pad, y + pad - 2), f"{s['t']}-{s['t'] + 1}s", COL[lv], fn('b', 20))
-        d.text((cx[0] + pad + 2, y + pad + 40), LVL[lang][lv] + ('风险' if zh else ' risk'), font=fn('m', 17), fill=COL[lv])
+        d.text((cx[0] + pad + 2, y + pad + 40), LVL[lang][lv] + ('风险' if zh else ' risk'), font=fn('m', 17), fill=TCOL[lv])
         for k in (1, 2, 3):
             d.line([(cx[k], y + 12), (cx[k], y + h - 12)], fill=LINE, width=1)
         text_block(d, (cx[1] + pad, y + pad), meas_full, ff(fn, lang, 'r', 21, meas_full), cw[1] - 2 * pad, SUB, lh=1.38)
-        text_block(d, (cx[2] + pad, y + pad), why, ff(fn, lang, 'b', 22, why), cw[2] - 2 * pad, COL[lv], lh=1.36)
+        text_block(d, (cx[2] + pad, y + pad), why, ff(fn, lang, 'b', 22, why), cw[2] - 2 * pad, TCOL[lv], lh=1.36)
         text_block(d, (cx[3] + pad, y + pad), fx, ff(fn, lang, 'm', 21, fx), cw[3] - 2 * pad, INK, lh=1.38)
         y += h + 10
     if calm:
@@ -567,7 +568,7 @@ def draw_checks(canvas, d, fn, lang, m, r, bench, M, y, IW):
         lines.append(('要紧的字和脸：0 处被盖住。' if zh else 'Key text and faces: none covered.', fn('m', 21), (36, 120, 82)))
     for (txt, kind), cs in mains[:6]:
         meas = any(c['tier'] == 'measured' for c in cs)
-        colr = COL['high'] if meas or kind == 'face' else COL['medium']
+        colr = TCOL['high'] if meas or kind == 'face' else TCOL['medium']
         what = ('人脸' if zh else 'face') if kind == 'face' else (f'「{txt[:26]}」' if zh else f'"{txt[:26]}"')
         ps = ('、' if zh else ', ').join(PLAT[c['platform']] for c in cs)
         zone = cs[0]['zone_zh'] if zh else cs[0]['zone_en']
@@ -637,11 +638,11 @@ def draw_checks(canvas, d, fn, lang, m, r, bench, M, y, IW):
     for t, l in rows:
         pt, ct = l['pt'], l['contrast']
         if pt >= 18 and (ct or 9) >= 4.5:
-            v, c = ('一眼能读', COL['low']) if zh else ('glanceable', COL['low'])
+            v, c = ('一眼能读', TCOL['low']) if zh else ('glanceable', TCOL['low'])
         elif pt < 13 or (ct and ct < 2):
-            v, c = ('看不清', COL['high']) if zh else ('unreadable', COL['high'])
+            v, c = ('看不清', TCOL['high']) if zh else ('unreadable', TCOL['high'])
         else:
-            v, c = (('偏小' if pt < 18 else '对比度不够'), COL['medium']) if zh else (('small' if pt < 18 else 'low contrast'), COL['medium'])
+            v, c = (('偏小' if pt < 18 else '对比度不够'), TCOL['medium']) if zh else (('small' if pt < 18 else 'low contrast'), TCOL['medium'])
         txt = l['text']
         fnt = fn('r', 19) if not has_cjk(txt) else fn.cjk(19)
         while d.textlength(txt, font=fnt) > 680:
@@ -664,36 +665,36 @@ def draw_checks(canvas, d, fn, lang, m, r, bench, M, y, IW):
     if tl.get('end'):
         dead = tl.get('dead_tail_s')
         last = (tl['end'] - dead) if dead is not None else None
-        c = COL['low'] if dead is not None and dead <= 3 else COL['medium']
+        c = TCOL['low'] if dead is not None and dead <= 3 else TCOL['medium']
         tl_lines.append(((f"全长 {tl['end']:.1f} 秒，最后一次换字或大变化在 {last:.1f} 秒，之后拖 {dead:.1f} 秒" if zh
                           else f"{tl['end']:.1f}s long; last caption or big change at {last:.1f}s, then {dead:.1f}s more") if dead is not None
                          else ('片尾 6 秒没有变化' if zh else 'No change in the last 6 s'), fn('m', 20), c))
         md = tl.get('mid') or {}
         if md:
-            c2 = COL['low'] if md['longest_still_s'] <= 4 else COL['medium']
+            c2 = TCOL['low'] if md['longest_still_s'] <= 4 else TCOL['medium']
             tl_lines.append(((f"6 秒以后最长一段没大变化：{md['from']:.1f} 到 {md['to']:.1f} 秒，共 {md['longest_still_s']:.1f} 秒" if zh
                               else f"Longest stretch with no big change after 6s: {md['from']:.1f}-{md['to']:.1f}s ({md['longest_still_s']:.1f}s)"), fn('r', 19), c2))
         if tl.get('cta'):
             cc = tl['cta'][-1]
-            tl_lines.append(((f"片尾有去向：「{cc['text'][:40]}」（{cc['pt']:.0f}pt）" if zh else f"End card says where to go: \"{cc['text'][:40]}\" ({cc['pt']:.0f}pt)"), fn('r', 19), COL['low']))
+            tl_lines.append(((f"片尾有去向：「{cc['text'][:40]}」（{cc['pt']:.0f}pt）" if zh else f"End card says where to go: \"{cc['text'][:40]}\" ({cc['pt']:.0f}pt)"), fn('r', 19), TCOL['low']))
         else:
-            tl_lines.append(('最后 6 秒没有告诉想要的人去哪' if zh else 'The last 6 s never say where to go', fn('r', 19), COL['medium']))
+            tl_lines.append(('最后 6 秒没有告诉想要的人去哪' if zh else 'The last 6 s never say where to go', fn('r', 19), TCOL['medium']))
     else:
         tl_lines.append(('片子短于 8 秒，不单看片尾' if zh else 'Under 8 s; no separate ending check', fn('r', 19), MUTE))
     for f in r['flags']:
         if f['id'] == 'E4':
-            tl_lines.append((f[lang] if lang in f else f['zh'], fn('m', 19), COL['medium']))
+            tl_lines.append((f[lang] if lang in f else f['zh'], fn('m', 19), TCOL['medium']))
     au_lines = []
     if au.get('has_audio'):
         I, P = au.get('integrated_lufs'), au.get('true_peak_dbfs')
         okI = I is not None and -16 <= I <= -12
         okP = P is not None and P <= -1.0
-        au_lines.append(((f"整条综合响度 {I:.1f} LUFS（要 -14 左右）" if zh else f"Integrated loudness {I:.1f} LUFS (target about -14)") if I is not None else '—', fn('m', 20), COL['low'] if okI else COL['medium']))
-        au_lines.append(((f"真峰值 {P:.1f} dBFS（不过 -1）" if zh else f"True peak {P:.1f} dBFS (max -1)") if P is not None else '—', fn('m', 20), COL['low'] if okP else COL['medium']))
+        au_lines.append(((f"整条综合响度 {I:.1f} LUFS（要 -14 左右）" if zh else f"Integrated loudness {I:.1f} LUFS (target about -14)") if I is not None else '—', fn('m', 20), TCOL['low'] if okI else TCOL['medium']))
+        au_lines.append(((f"真峰值 {P:.1f} dBFS（不过 -1）" if zh else f"True peak {P:.1f} dBFS (max -1)") if P is not None else '—', fn('m', 20), TCOL['low'] if okP else TCOL['medium']))
         fs = au.get('first_sound_t')
-        au_lines.append(((f"第 {fs:.2f} 秒出声" if zh else f"Sound starts at {fs:.2f}s") if fs is not None else ('前 8 秒没出声' if zh else 'No sound in the first 8 s'), fn('r', 19), COL['low'] if fs is not None and fs <= 0.3 else COL['medium']))
+        au_lines.append(((f"第 {fs:.2f} 秒出声" if zh else f"Sound starts at {fs:.2f}s") if fs is not None else ('前 8 秒没出声' if zh else 'No sound in the first 8 s'), fn('r', 19), TCOL['low'] if fs is not None and fs <= 0.3 else TCOL['medium']))
     else:
-        au_lines.append(('没有音轨' if zh else 'No audio track', fn('m', 20), COL['high']))
+        au_lines.append(('没有音轨' if zh else 'No audio track', fn('m', 20), TCOL['high']))
     hh = 76 + max(sum(measure_block(d, t, f_, half - 48, lh=1.42) + 10 for t, f_, _ in tl_lines), sum(measure_block(d, t, f_, half - 48, lh=1.42) + 10 for t, f_, _ in au_lines)) + 14
     for i, (title, ls) in enumerate((('片尾' if zh else 'Ending', tl_lines), (T['audio'][lang], au_lines))):
         x = M + i * (half + 20)
@@ -724,7 +725,7 @@ def draw_checks(canvas, d, fn, lang, m, r, bench, M, y, IW):
             d.text((cx[0], yy), row['label_' + lang], font=fn('r', 19), fill=INK)
             for i, v in enumerate(row['values'] if zh else row['values_en']):
                 behind = (i == 0 and row.get('behind'))
-                d.text((cx[i + 1], yy), str(v), font=fn('b' if i == 0 else 'r', 19), fill=COL['high'] if behind else (INK if i == 0 else SUB))
+                d.text((cx[i + 1], yy), str(v), font=fn('b' if i == 0 else 'r', 19), fill=TCOL['high'] if behind else (INK if i == 0 else SUB))
                 if behind:
                     pill(d, (cx[i + 1] + d.textlength(str(v), font=fn('b', 19)) + 10, yy - 1), '落后' if zh else 'behind', COL['high'], fn('b', 14), pad=(8, 2))
             yy += 36
