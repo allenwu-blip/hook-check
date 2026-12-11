@@ -5,7 +5,9 @@ Runs on your Mac. The video never leaves it.
 
 [中文说明](README.zh.md)
 
-![Report: measured checks first, then the timeline, the drop-off table and three re-cut recipes](examples/demo_bottom/report_en.png)
+[![Top of the report for the demo clip: verdict, measured checks, timeline](examples/preview_en.jpg)](examples/demo_bottom/report_en.png)
+
+The top of one report. [Full report](examples/demo_bottom/report_en.png) (the drop-off table and three re-cut recipes follow).
 
 hook-check is a skill for AI agents (Claude Code, Codex and others that read
 `SKILL.md`) plus the command-line tool it drives. The tool measures; your agent

@@ -4,7 +4,9 @@
 
 [English](README.md)
 
-![报告：实测检查在最前，然后是时间轴、可能划走的点、三种重剪法](examples/demo_bottom/report_zh.png)
+[![演示片报告的上半页：结论、实测检查、时间轴](examples/preview_zh.jpg)](examples/demo_bottom/report_zh.png)
+
+这是报告的上半页。[看整页](examples/demo_bottom/report_zh.png)，下面还有可能划走的点和三种重剪法。
 
 hook-check 是给 AI 用的 skill（Claude Code、Codex 这类读 `SKILL.md` 的 AI），加上它调用的命令行工具。工具负责量，你的 AI 看一张拼图写判断，lint 拦住空话，最后工具画出中英两份一页报告。
 
