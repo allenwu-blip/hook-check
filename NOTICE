@@ -1,0 +1,12 @@
+hook-check uses a few published numbers from other projects and platforms:
+
+- YouTube Shorts organic UI zones (estimated) in masks.json come from
+  eiaimulyo-pixel/shorts-safe-zone, MIT License, Copyright (c) 2026 ShortKiln.
+- Instagram Reels organic UI margins (estimated) in masks.json follow
+  Shortsyflow/shorts-safe-zone-specs, MIT License, Copyright (c) 2026 Shortsy.
+- Official safe zones (the "envelope" in masks.json) are the numbers TikTok, Meta
+  and Google publish for vertical ads. Sources are listed in masks.json.
+
+Optional fonts (not included): Noto Sans SC and Inter, SIL Open Font License 1.1.
+Optional speech model (downloaded on first use with --asr auto):
+mlx-community/whisper-large-v3-turbo, from OpenAI Whisper, MIT License.

@@ -1,0 +1,12 @@
+.venv/
+bin/
+runs/
+__pycache__/
+*.pyc
+.DS_Store
+accounts.json
+calibration.csv
+hookcheck/
+bench/*.json
+fonts/*.ttf
+fonts/*.otf

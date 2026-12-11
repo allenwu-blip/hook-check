@@ -1,0 +1,1 @@
+Optional: put static Noto Sans SC (400, 500, 700, 900) and Inter (Regular, Medium, Bold) .ttf files here for nicer report images. Both are free under the SIL Open Font License. Without them the report uses the macOS system fonts Hiragino Sans GB and Helvetica.

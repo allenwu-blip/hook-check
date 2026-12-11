@@ -1,0 +1,309 @@
+{
+ "screen": [
+  1080,
+  1920
+ ],
+ "note": "Coordinates are phone-screen pixels on a 1080x1920 canvas (a 9:16 video filling the screen). kind=measured: measured from a real app or platform preview screenshot. kind=estimated: estimated, replace when you have a real screenshot. zones are the UI that covers organic posts; text in a zone counts toward the per-second risk. envelope is the platform's official safe zone (published for ads); text only outside the envelope becomes a checklist note.",
+ "platforms": {
+  "tiktok": {
+   "zh": "TikTok",
+   "en": "TikTok",
+   "source": "Top bar and right rail measured from a TikTok Studio For You preview screenshot (Dec 2026). The preview cuts off below y 1616, so the caption, music disc and nav bar are estimated.",
+   "zones": [
+    {
+     "id": "status",
+     "zh": "状态栏",
+     "en": "status bar",
+     "rect": [
+      0,
+      0,
+      1080,
+      110
+     ],
+     "kind": "measured"
+    },
+    {
+     "id": "top_tabs",
+     "zh": "顶部 LIVE 关注 推荐 搜索",
+     "en": "top tabs (LIVE, Following, For You, search)",
+     "rect": [
+      0,
+      110,
+      1080,
+      200
+     ],
+     "kind": "measured"
+    },
+    {
+     "id": "right_rail",
+     "zh": "右侧头像 点赞 评论 收藏 分享",
+     "en": "right rail (avatar, like, comment, save, share)",
+     "rect": [
+      946,
+      1040,
+      1080,
+      1640
+     ],
+     "kind": "measured"
+    },
+    {
+     "id": "music",
+     "zh": "右下音乐转盘",
+     "en": "music disc",
+     "rect": [
+      955,
+      1650,
+      1075,
+      1770
+     ],
+     "kind": "estimated"
+    },
+    {
+     "id": "caption",
+     "zh": "用户名和描述",
+     "en": "username and caption",
+     "rect": [
+      0,
+      1500,
+      930,
+      1780
+     ],
+     "kind": "estimated"
+    },
+    {
+     "id": "nav",
+     "zh": "底部导航",
+     "en": "bottom nav",
+     "rect": [
+      0,
+      1790,
+      1080,
+      1920
+     ],
+     "kind": "estimated"
+    }
+   ],
+   "envelope": {
+    "safe_box": [
+     120,
+     240,
+     960,
+     1260
+    ],
+    "cuts": [
+     [
+      780,
+      840,
+      960,
+      1260
+     ]
+    ],
+    "kind": "official_ads",
+    "source": "TikTok Ads Help, In-Feed Ads, official template Feed.png (In-Feed-Standard Version LTR.zip, https://ads.tiktok.com/help/article/tiktok-auction-in-feed-ads, read Dec 2026). Marked on 720x1280: top 160, bottom 440, sides 80, right rail column; scaled to 1080x1920."
+   }
+  },
+  "reels": {
+   "zh": "Instagram Reels",
+   "en": "Instagram Reels",
+   "source": "Estimated, no real-phone screenshot yet. Ranges follow the observed Reels margins in Shortsyflow/shorts-safe-zone-specs (MIT, top 210, bottom 560, right 150) and the usual Reels layout.",
+   "zones": [
+    {
+     "id": "top",
+     "zh": "顶部 Reels 标题和相机",
+     "en": "top bar (Reels title, camera)",
+     "rect": [
+      0,
+      0,
+      1080,
+      180
+     ],
+     "kind": "estimated"
+    },
+    {
+     "id": "right_rail",
+     "zh": "右侧点赞 评论 转发 更多 音频",
+     "en": "right rail (like, comment, share, more, audio)",
+     "rect": [
+      950,
+      1050,
+      1080,
+      1760
+     ],
+     "kind": "estimated"
+    },
+    {
+     "id": "caption",
+     "zh": "头像 用户名 关注 描述 音乐",
+     "en": "avatar, username, follow, caption, audio",
+     "rect": [
+      0,
+      1500,
+      950,
+      1800
+     ],
+     "kind": "estimated"
+    },
+    {
+     "id": "nav",
+     "zh": "底部导航",
+     "en": "bottom nav",
+     "rect": [
+      0,
+      1800,
+      1080,
+      1920
+     ],
+     "kind": "estimated"
+    }
+   ],
+   "envelope": {
+    "safe_box": [
+     65,
+     269,
+     1015,
+     1248
+    ],
+    "kind": "official_ads",
+    "source": "Meta Ads Guide, Instagram Reels (https://www.facebook.com/business/ads-guide/update/image/instagram-reels, read Dec 2026): leave roughly 14% of the top, 35% of the bottom and 6% on each side free from text, logos or other key elements."
+   }
+  },
+  "shorts": {
+   "zh": "YouTube Shorts",
+   "en": "YouTube Shorts",
+   "source": "Estimated: default zones from eiaimulyo-pixel/shorts-safe-zone (MIT). Replace with measured values when you have a real-phone screenshot.",
+   "zones": [
+    {
+     "id": "top",
+     "zh": "顶部搜索和菜单",
+     "en": "top (search, menu)",
+     "rect": [
+      0,
+      0,
+      1080,
+      150
+     ],
+     "kind": "estimated"
+    },
+    {
+     "id": "right_rail",
+     "zh": "右侧点赞 踩 评论 分享 混剪",
+     "en": "right rail (like, dislike, comment, share, remix)",
+     "rect": [
+      930,
+      1000,
+      1080,
+      1480
+     ],
+     "kind": "estimated"
+    },
+    {
+     "id": "bottom",
+     "zh": "频道名 订阅 标题 音乐 进度条",
+     "en": "channel, Subscribe, title, sound, scrubber",
+     "rect": [
+      0,
+      1480,
+      1080,
+      1920
+     ],
+     "kind": "estimated"
+    }
+   ],
+   "envelope": {
+    "safe_box": [
+     48,
+     288,
+     888,
+     1248
+    ],
+    "kind": "official_ads",
+    "source": "Google, YouTube Universal Video Ad Safe Zones (https://services.google.com/fh/files/helpcenter/ytadsafezones.pdf, read Dec 2026), vertical 1080x1920: top 288, bottom 672, left 48, right 192. Applies to all vertical ad placements including Shorts. Organic Shorts UI is smaller than this."
+   }
+  },
+  "douyin": {
+   "zh": "抖音",
+   "en": "Douyin",
+   "source": "Measured from a real-phone Douyin screenshot (Dec 2026), worst case with 53 px cropped on each side.",
+   "zones": [
+    {
+     "id": "status",
+     "zh": "状态栏",
+     "en": "status bar",
+     "rect": [
+      0,
+      0,
+      1080,
+      106
+     ],
+     "kind": "measured"
+    },
+    {
+     "id": "top_tabs",
+     "zh": "顶部 精选 热点 关注 推荐 搜索",
+     "en": "top tabs",
+     "rect": [
+      0,
+      106,
+      1080,
+      228
+     ],
+     "kind": "measured"
+    },
+    {
+     "id": "crop_l",
+     "zh": "左边被裁 53 像素",
+     "en": "left crop 53 px",
+     "rect": [
+      0,
+      228,
+      53,
+      1636
+     ],
+     "kind": "measured"
+    },
+    {
+     "id": "crop_r",
+     "zh": "右边被裁 53 像素",
+     "en": "right crop 53 px",
+     "rect": [
+      1027,
+      228,
+      1080,
+      903
+     ],
+     "kind": "measured"
+    },
+    {
+     "id": "right_rail",
+     "zh": "右侧头像 点赞 评论 收藏 分享",
+     "en": "right rail",
+     "rect": [
+      904,
+      903,
+      1080,
+      1817
+     ],
+     "kind": "measured"
+    },
+    {
+     "id": "caption",
+     "zh": "@用户名 描述 挑战榜",
+     "en": "username, caption",
+     "rect": [
+      0,
+      1636,
+      904,
+      1920
+     ],
+     "kind": "measured"
+    }
+   ]
+  }
+ },
+ "default_platforms": [
+  "tiktok",
+  "reels",
+  "shorts"
+ ],
+ "note_envelope": "envelope = the official safe zone each platform publishes for ads. No platform publishes one for organic posts, so zones (measured or estimated organic UI) decide risk and the envelope is a conservative reminder."
+}

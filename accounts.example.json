@@ -1,0 +1,15 @@
+{
+  "note": "One entry per account you post to. The agent reads audience_en/audience_zh and fits_* to judge whether an opening suits the account. Copy to accounts.json and edit.",
+  "accounts": {
+    "tiktok_main": {
+      "platform": "tiktok",
+      "handle": "@your_handle",
+      "audience_zh": "谁在看这个号，因为什么关注的。写上置顶或最好的一条的播放和点赞，带读数日期。",
+      "audience_en": "Who watches this account and why they followed. Add views and likes of your best or pinned post, with the date you read them.",
+      "fits_zh": "这个号上跑得好的题材和做法",
+      "fits_en": "Topics and formats that work on this account",
+      "misfits_zh": "放在这个号上不对路的题材",
+      "misfits_en": "Topics that do not fit this account"
+    }
+  }
+}
