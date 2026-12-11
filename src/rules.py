@@ -278,6 +278,26 @@ def evaluate(m, window=6.0, platforms=('tiktok', 'reels', 'shorts')):
                                   f'"{l["text"][:24]}" is the biggest text on screen but only {l["pt"]}pt on a phone',
                                   '主字放到 18pt 以上（1080 宽画面里字高 50 像素以上）', 'Make it 18pt+ (50px+ tall on a 1080-wide frame)'))
 
+    # ---- 字出了画（字框贴到画面左右边，多半有字母被切掉）----
+    vw = (m.get('info') or {}).get('w') or 1080
+    edge = {}
+    for f in frames:
+        if f['t'] >= window:
+            break
+        for l in f['lines']:
+            if l['pt'] < 13:
+                continue
+            bx = l['box']
+            if bx[0] <= vw * 0.006 or bx[2] >= vw * 0.994:
+                k = norm(l['text'])[:20]
+                e = edge.setdefault(k, {'text': l['text'], 't0': f['t'], 't1': f['t'] + 0.5, 'box': bx})
+                e['t1'] = f['t'] + 0.5
+    for e in edge.values():
+        flags.append(flag('E1', e['t0'], e['t1'], 'medium', '字出了画', f"字框 x {e['box'][0]}–{e['box'][2]}（画面宽 {vw}）",
+                          f"「{e['text'][:30]}」贴到画面边上，两头的字母多半被切掉了，读出来不完整",
+                          f'"{e["text"][:30]}" touches the frame edge, so letters at the ends are probably cut off',
+                          '缩小字号或拆成两行，左右各留出画面宽度 10% 以上', 'Make it smaller or split it into two lines; keep at least 10% of the frame width clear on each side'))
+
     # ---- 平台遮挡（只算要发的平台；最显眼的字和人脸进逐秒风险，别的字只进检查清单）----
     cover = {}
     for f in frames:
